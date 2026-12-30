@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Analytics | Student Records{% endblock %}
+{% block content %}
+<h1>Performance analytics</h1>
+<p class="muted">Averages are calculated from the results currently saved in the database.</p>
+<div class="panel">
+<h2>Student averages</h2>
+<table>
+<thead><tr><th>Student ID</th><th>Name</th><th>Class</th><th>Average</th></tr></thead>
+<tbody>
+{% for student in student_averages %}
+<tr><td>{{ student.student_id }}</td><td>{{ student.full_name }}</td><td>{{ student.class_name }}</td><td>{{ student.score }}%</td></tr>
+{% else %}<tr><td colspan="4">There is not enough result data yet.</td></tr>{% endfor %}
+</tbody>
+</table>
+</div>
+<div class="panel">
+<h2>Class averages</h2>
+<table>
+<thead><tr><th>Class</th><th>Average</th></tr></thead>
+<tbody>
+{% for item in class_averages %}
+<tr><td>{{ item.class_name }}</td><td>{{ item.score }}%</td></tr>
+{% else %}<tr><td colspan="2">No class results available.</td></tr>{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

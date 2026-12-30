@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Results | Student Records{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><h1>Academic results</h1><p class="muted">Scores and grades entered for each student.</p></div>
+    <a class="button" href="{{ url_for('add_result') }}">Add result</a>
+</div>
+<div class="panel">
+<table>
+<thead><tr><th>Student ID</th><th>Student</th><th>Subject</th><th>Term</th><th>Year</th><th>Score</th><th>Grade</th></tr></thead>
+<tbody>
+{% for result in results %}
+<tr>
+<td>{{ result.student_id }}</td><td>{{ result.full_name }}</td><td>{{ result.subject }}</td>
+<td>{{ result.term }}</td><td>{{ result.academic_year }}</td><td>{{ result.score }}</td>
+<td><span class="grade">{{ calculate_grade(result.score) }}</span></td>
+</tr>
+{% else %}
+<tr><td colspan="7">No results have been added.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

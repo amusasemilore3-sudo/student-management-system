@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Student Records{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="muted">A quick look at the school's academic records.</p>
+<div class="cards">
+    <div class="stat"><span>Students</span><strong>{{ student_count }}</strong></div>
+    <div class="stat"><span>Results recorded</span><strong>{{ score_count }}</strong></div>
+    <div class="stat"><span>Overall average</span><strong>{{ class_average }}%</strong></div>
+</div>
+<section class="panel">
+    <h2>Top students</h2>
+    {% if top_students %}
+    <table>
+        <thead><tr><th>Student ID</th><th>Name</th><th>Average</th></tr></thead>
+        <tbody>
+        {% for student in top_students %}
+        <tr><td>{{ student.student_id }}</td><td>{{ student.full_name }}</td><td>{{ student.average }}%</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No results have been entered yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

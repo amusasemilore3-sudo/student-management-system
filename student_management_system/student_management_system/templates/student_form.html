@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Student details | Student Records{% endblock %}
+{% block content %}
+<section class="form-card">
+<h1>{{ 'Edit student' if student else 'Add student' }}</h1>
+<form method="post">
+    <label>Student ID</label>
+    <input name="student_id" required value="{{ student.student_id if student else '' }}">
+    <label>Full name</label>
+    <input name="full_name" required value="{{ student.full_name if student else '' }}">
+    <label>Class</label>
+    <input name="class_name" required placeholder="e.g. SS2" value="{{ student.class_name if student else '' }}">
+    <label>Email (optional)</label>
+    <input name="email" type="email" value="{{ student.email if student else '' }}">
+    <button type="submit">Save student</button>
+    <a class="cancel" href="{{ url_for('students') }}">Cancel</a>
+</form>
+</section>
+{% endblock %}
