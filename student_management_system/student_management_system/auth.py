@@ -23,6 +23,29 @@ def create_user(database_path, username, password, role):
         db.close()
 
 
+def ensure_user(database_path, username, password, role):
+    if role not in ("admin", "teacher"):
+        raise ValueError("Role must be admin or teacher.")
+    if not username.strip() or len(password) < 8:
+        raise ValueError("Enter a username and a password of at least 8 characters.")
+
+    db = get_db(database_path)
+    try:
+        db.execute(
+            """
+            INSERT INTO users (username, password_hash, role)
+            VALUES (?, ?, ?)
+            ON CONFLICT(username) DO UPDATE SET
+                password_hash = excluded.password_hash,
+                role = excluded.role
+            """,
+            (username.strip(), generate_password_hash(password), role),
+        )
+        db.commit()
+    finally:
+        db.close()
+
+
 def authenticate_user(database_path, username, password):
     db = get_db(database_path)
     user = db.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()

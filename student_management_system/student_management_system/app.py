@@ -12,7 +12,8 @@ from validation import validate_student, validate_score
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "change-this-secret-key-before-deployment")
-app.config["DATABASE"] = os.environ.get("DATABASE", "school.db")
+default_database = os.path.join(os.path.dirname(os.path.abspath(__file__)), "school.db")
+app.config["DATABASE"] = os.environ.get("DATABASE", default_database)
 
 
 @app.before_request
